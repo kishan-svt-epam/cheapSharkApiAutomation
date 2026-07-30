@@ -1,0 +1,18 @@
+{
+  "validQueryParam": {
+    "storeID": 3,
+    "upperPrice": 15
+  },
+  "invalidPageSizeParam": {
+    "storeID": 3,
+    "upperPrice": 15,
+    "pageNumber": 0,
+    "pageSize": -1
+  },
+  "invalidPageNumberParam": {
+    "storeID": 3,
+    "upperPrice": 15,
+    "pageNumber": -1,
+    "pageSize": 10
+  }
+}

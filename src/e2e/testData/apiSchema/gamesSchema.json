@@ -1,0 +1,27 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "gameID": { "type": "string" },
+      "steamAppID": { "type": ["string", "null"] },
+      "cheapest": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" },
+      "cheapestDealID": { "type": "string" },
+      "external": { "type": "string" },
+      "internalName": { "type": "string" },
+      "thumb": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "required": [
+      "gameID",
+      "cheapest",
+      "cheapestDealID",
+      "external",
+      "internalName",
+      "thumb"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,105 @@
+{
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "internalName": {
+                "type": "string"
+            },
+            "title": {
+                "type": "string"
+            },
+            "metacriticLink": {
+                "type": [
+                    "string",
+                    "null"
+                ]
+            },
+            "dealID": {
+                "type": "string"
+            },
+            "storeID": {
+                "type": "string"
+            },
+            "gameID": {
+                "type": "string"
+            },
+            "salePrice": {
+                "type": "string",
+                "pattern": "^[0-9]+(\\.[0-9]{1,2})?$"
+            },
+            "normalPrice": {
+                "type": "string",
+                "pattern": "^[0-9]+(\\.[0-9]{1,2})?$"
+            },
+            "isOnSale": {
+                "type": "string",
+                "enum": [
+                    "0",
+                    "1"
+                ]
+            },
+            "savings": {
+                "type": "string",
+                "pattern": "^[0-9]+(\\.[0-9]+)?$"
+            },
+            "metacriticScore": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+            },
+            "steamRatingText": {
+                "type": [
+                    "string",
+                    "null"
+                ]
+            },
+            "steamRatingPercent": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+            },
+            "steamRatingCount": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+            },
+            "steamAppID": {
+                "type": [
+                    "string",
+                    "null"
+                ]
+            },
+            "releaseDate": {
+                "type": "integer",
+                "minimum": 0
+            },
+            "lastChange": {
+                "type": "integer",
+                "minimum": 0
+            },
+            "dealRating": {
+                "type": "string",
+                "pattern": "^[0-9]+(\\.[0-9]+)?$"
+            },
+            "thumb": {
+                "type": "string",
+                "format": "uri"
+            }
+        },
+        "required": [
+            "internalName",
+            "title",
+            "dealID",
+            "storeID",
+            "gameID",
+            "salePrice",
+            "normalPrice",
+            "isOnSale",
+            "savings",
+            "metacriticScore",
+            "releaseDate",
+            "lastChange",
+            "dealRating",
+            "thumb"
+        ],
+        "additionalProperties": false
+    }
+}

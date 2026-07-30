@@ -1,0 +1,26 @@
+{
+  "name": "playwright-automation-scm",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test:dev": "cross-env TestEnv=dev npx playwright test",
+    "debug:dev": "cross-env TestEnv=dev npx playwright test --debug",
+    "report:allure:generate": "npx allure generate  --clean ./test-report/allure-results -o ./test-report/allure-report",
+    "report:allure": "npx allure open test-report/allure-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ajv": "^8.18.1",
+    "ajv-formats": "^3.0.1",
+    "allure-commandline": "^2.34.1",
+    "allure-playwright": "^3.3.0",
+    "winston": "^3.17.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.59.0",
+    "cross-env": "7.0.3"
+  }
+}
