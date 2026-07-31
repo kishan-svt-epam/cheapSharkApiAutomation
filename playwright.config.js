@@ -45,7 +45,18 @@ export default defineConfig({
   projects: [
     {
       name: 'API execution',
+      testMatch: /\/(deals|games)\.spec\.js$/,
       use: { headless: true, ignoreHTTPSErrors: true },
+    },
+    {
+      name: 'UI tests',
+      testMatch: /wikipedia\.spec\.js$/,
+      use: {
+        ...devices['Desktop Chrome'],
+        headless: true,
+        viewport: { width: 1280, height: 720 },
+        ignoreHTTPSErrors: true,
+      },
     },
   ],
 
