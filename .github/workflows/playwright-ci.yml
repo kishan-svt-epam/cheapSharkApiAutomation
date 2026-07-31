@@ -91,8 +91,10 @@ jobs:
 
       - name: Run Playwright tests
         id: test
+        env:
+          TestEnv: ${{ env.TEST_ENV }}
         run: |
-          TEST_COMMAND="cross-env TestEnv=${{ env.TEST_ENV }} npx playwright test"
+          TEST_COMMAND="npx playwright test"
           if [ -n "${{ inputs.test_tag }}" ]; then
             TEST_COMMAND="$TEST_COMMAND --grep '${{ inputs.test_tag }}'"
           fi
