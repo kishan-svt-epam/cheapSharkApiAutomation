@@ -151,17 +151,12 @@ jobs:
         if: env.TESTS_FAILED == 'true'
         run: exit 1
 
-  # Generate and publish Allure report
+  # Generate Allure HTML report
   allure-report:
     name: Generate Allure Report
     needs: test
     runs-on: ubuntu-latest
     if: always() && needs.test.result != 'cancelled'
-    
-    permissions:
-      contents: write
-      pages: write
-      id-token: write
 
     steps:
       - name: Checkout repository
@@ -173,69 +168,35 @@ jobs:
           name: allure-results-${{ github.run_id }}
           path: ${{ env.ALLURE_RESULTS_PATH }}
 
-      - name: Get Allure history
-        uses: actions/checkout@v4
-        if: always()
-        continue-on-error: true
-        with:
-          ref: gh-pages
-          path: gh-pages
-
-      - name: Setup Allure history
-        run: |
-          mkdir -p ${{ env.ALLURE_RESULTS_PATH }}/history
-          if [ -d "gh-pages/history" ]; then
-            cp -r gh-pages/history/* ${{ env.ALLURE_RESULTS_PATH }}/history/ || true
-          fi
-
       - name: Install dependencies
         run: npm ci
 
-      - name: Generate Allure report
-        run: npx allure generate ${{ env.ALLURE_RESULTS_PATH }} -o allure-history --clean
+      - name: Generate Allure HTML report
+        run: npx allure generate ${{ env.ALLURE_RESULTS_PATH }} -o allure-report --clean
 
-      - name: Publish Allure report to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
-        if: always() && github.ref == 'refs/heads/develop'
+      - name: Upload Allure HTML report
+        uses: actions/upload-artifact@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: allure-history
+          name: allure-report-${{ github.run_id }}
+          path: allure-report/
+          retention-days: 14
+          if-no-files-found: warn
 
-      - name: Add Allure report link to summary
-        if: always()
-        run: |
-          echo "## 📊 Allure Report" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          if [ "${{ github.ref }}" == "refs/heads/develop" ]; then
-            echo "🔗 [View Allure Report](https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/)" >> $GITHUB_STEP_SUMMARY
-          else
-            echo "ℹ️ Allure report is published only from the \`develop\` branch" >> $GITHUB_STEP_SUMMARY
-          fi
-
-  # PR comment with test results
+  # PR comment with test results (only works for same-repo PRs, not forks)
   pr-comment:
     name: Comment on PR
     needs: [test, allure-report]
     runs-on: ubuntu-latest
-    if: always() && github.event_name == 'pull_request'
+    if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     
     permissions:
       pull-requests: write
 
     steps:
-      - name: Download Playwright report
-        uses: actions/download-artifact@v4
-        with:
-          name: playwright-report-${{ github.run_id }}
-          path: playwright-report
-        continue-on-error: true
-
       - name: Comment test results on PR
         uses: actions/github-script@v7
         with:
           script: |
-            const fs = require('fs');
             const testStatus = '${{ needs.test.result }}' === 'success' ? '✅ Passed' : '❌ Failed';
             const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             
@@ -252,7 +213,6 @@ jobs:
             ---
             *Triggered by commit: \`${context.sha.substring(0, 7)}\`*`;
             
-            // Find existing comment
             const { data: comments } = await github.rest.issues.listComments({
               owner: context.repo.owner,
               repo: context.repo.repo,
