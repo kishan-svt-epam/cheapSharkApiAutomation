@@ -1,5 +1,7 @@
 # Playwright Automation — SCM
 
+<!-- CI trigger: 2026-08-06 -->
+
 This repository contains end-to-end and API automation built with Playwright Test. The README is written for engineers who are new to Playwright and need to understand, run, and extend the test suite.
 
 **Quick summary:**
